@@ -1,8 +1,22 @@
 <p align="center"><img src="icon/icon.png" alt="MicroTouchpad icon" width="112"></p>
 
-# trackpad-micro-movement
+# MicroTouchpad: fix a Windows touchpad that ignores small movements
 
-Make your Windows laptop's touchpad respond to tiny, slow finger movements.
+Make your Windows laptop's touchpad (trackpad) respond to tiny, slow finger movements. MicroTouchpad
+is a free, open-source tray app for Windows 11 and Windows 10 precision touchpads. It fixes the cursor
+that won't move a few pixels and then jumps. No driver, no admin rights.
+
+## Sounds familiar?
+
+People describe this problem in many ways:
+
+- "My touchpad doesn't register small movements."
+- "The cursor won't move a pixel or two, then suddenly jumps."
+- "My trackpad feels like it has a dead zone, or feels sticky when I move slowly."
+- "I can't place the text cursor or select text precisely with the touchpad."
+- "Fine cursor control is much worse than on my old laptop or a MacBook."
+
+If any of these sound like your laptop, read on.
 
 ## Why this exists
 
@@ -27,7 +41,8 @@ away before they reached the cursor:
   0.7–1 mm.
 
 Making the cursor faster, or changing the acceleration curve, does not help. The movement is dropped
-before those settings apply. Windows has no setting for it.
+before those settings apply. Windows has no setting for it: "Touchpad sensitivity" and "Enhance
+pointer precision" control other things.
 
 Not every laptop has this problem. Some touchpads (a Microsoft Surface Pro 11, in our tests) pick up
 tiny movements fine. It depends on the touchpad. The check below tells you whether yours is affected.
@@ -95,15 +110,15 @@ Both downloads run natively on their type of laptop.
 
 ## Using it
 
-- **Left-click** the tray icon to turn it on or off. This is the easiest way to feel the difference.
-  The icon is blue when the app is on and gray when it is off.
-- **Right-click** for the menu:
-  - **Strength (pixels per mm)**: how far the pointer moves for each millimetre of slow finger movement.
-    **20** is the default. Choose higher if tiny movements still feel too small, lower if they feel jumpy.
-    **100** is deliberately exaggerated, so you can clearly feel the app working. It is not meant for
-    daily use.
-  - **Start with Windows**: start the app automatically when you sign in.
-  - **Exit**.
+Right-click the tray icon for the menu. The icon is blue when the app is on and gray when it is off.
+
+- **Enabled**: turn the app on or off. Switching it off and on is the easiest way to feel the difference.
+- **Strength (pixels per mm)**: how far the pointer moves for each millimetre of slow finger movement.
+  **20** is the default. Choose higher if tiny movements still feel too small, lower if they feel jumpy.
+  **100** is deliberately exaggerated, so you can clearly feel the app working. It is not meant for
+  daily use.
+- **Start with Windows**: start the app automatically when you sign in.
+- **Exit**.
 
 Settings are saved for your Windows user account and kept between restarts.
 
@@ -150,7 +165,7 @@ For those curious about the details:
 - For each touchpad report (about 145 per second while a finger is down), it reads the first finger's
   position and the button state, and converts the position to millimetres using the touchpad's
   reported size.
-- It acts only when exactly one finger is down, the finger is moving slower than 3 mm/s, the touch is
+- It acts only when exactly one finger is down, the finger is moving slower than 4 mm/s, the touch is
   older than 150 ms, no button press is in progress, and Windows has not moved the pointer in the last
   80 ms. Then it moves the pointer by finger distance × strength, keeping the fractions of a pixel
   for the next report.

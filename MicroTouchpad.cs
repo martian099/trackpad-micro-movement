@@ -51,7 +51,6 @@ class TrayContext : ApplicationContext {
     menu.Items.Add(new ToolStripSeparator());
     menu.Items.Add("Exit", null, (a, b) => { icon.Visible = false; win.DestroyHandle(); ExitThread(); });
     icon.ContextMenuStrip = menu;
-    icon.MouseClick += (a, b) => { if (b.Button == MouseButtons.Left) en.Checked = !en.Checked; };
     UpdateText();
   }
   Icon iconOn, iconOff;
@@ -86,7 +85,7 @@ class Settings {
 
 class RawWindow : NativeWindow {
   const double TouchDelayMs = 150;   // no nudges right after touchdown (taps)
-  const double MaxSpeed = 3.0;       // mm/s: above this Windows handles movement itself
+  const double MaxSpeed = 4.0;       // mm/s: above this Windows handles movement itself
   const double WinQuietMs = 80;      // Windows must not have moved the cursor for this long
   const double UndoWindowMs = 250;   // nudges this recent are undone on click / short tap
   const double AfterButtonMs = 150;  // no nudges this long after a button release
