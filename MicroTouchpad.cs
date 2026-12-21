@@ -2,7 +2,7 @@
 // precision touchpad processing drops. Reads raw touchpad contacts (Raw Input, no admin)
 // and nudges the cursor itself only while the finger is moving slowly and Windows is
 // not moving the cursor. Clicks and taps are protected by undoing recent nudges.
-// Build: csc /target:winexe /optimize+ /out:MicroTouchpad.exe /r:System.Windows.Forms.dll /r:System.Drawing.dll MicroTouchpad.cs
+// Build: see README ("Build it yourself"); the icons in icon\ are embedded.
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -27,7 +27,9 @@ class TrayContext : ApplicationContext {
   public TrayContext() {
     win = new RawWindow(s);
     if (Settings.RunAtStartup) Settings.RunAtStartup = true;   // re-point startup entry if the exe was moved
-    icon = new NotifyIcon { Icon = SystemIcons.Application, Visible = true };
+    int sz = SystemInformation.SmallIconSize.Width;
+    iconOn = LoadIcon("icon.ico", sz); iconOff = LoadIcon("icon-off.ico", sz);
+    icon = new NotifyIcon { Icon = iconOn, Visible = true };
     var menu = new ContextMenuStrip();
     var en = new ToolStripMenuItem("Enabled") { Checked = s.Enabled, CheckOnClick = true };
     en.CheckedChanged += (a, b) => { s.Enabled = en.Checked; s.Save(); UpdateText(); };
@@ -52,7 +54,15 @@ class TrayContext : ApplicationContext {
     icon.MouseClick += (a, b) => { if (b.Button == MouseButtons.Left) en.Checked = !en.Checked; };
     UpdateText();
   }
-  void UpdateText() { icon.Text = "MicroTouchpad: " + (s.Enabled ? "on" : "off") + ", strength " + s.Gain; }
+  Icon iconOn, iconOff;
+  static Icon LoadIcon(string name, int size) {
+    using (var st = typeof(TrayContext).Assembly.GetManifestResourceStream(name))
+      return st == null ? SystemIcons.Application : new Icon(st, size, size);
+  }
+  void UpdateText() {
+    icon.Text = "MicroTouchpad: " + (s.Enabled ? "on" : "off") + ", strength " + s.Gain;
+    icon.Icon = s.Enabled ? iconOn : iconOff;
+  }
 }
 
 class Settings {
