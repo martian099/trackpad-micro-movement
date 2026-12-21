@@ -1,0 +1,2 @@
+# Built binaries are published as GitHub releases, not committed
+*.exe
