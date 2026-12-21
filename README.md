@@ -70,7 +70,11 @@ the internet, or collect any data.
 
 ## Install
 
-1. Download **MicroTouchpad.exe** from the [Releases page](../../releases/latest).
+1. Download the file for your laptop from the [Releases page](../../releases/latest):
+   - **MicroTouchpad-x64.exe** for Intel and AMD laptops (most laptops)
+   - **MicroTouchpad-arm64.exe** for ARM laptops (Snapdragon, for example a Surface Pro 11)
+
+   Not sure which you have? Open Settings → System → About and look at **System type**.
 2. Put it somewhere permanent, for example a folder in Documents. If you turn on "Start with Windows",
    Windows starts it from wherever it is.
 3. Double-click it. Windows will probably say **"Windows protected your PC"**, because the app is not
@@ -85,8 +89,7 @@ You need:
   touchpad", you're fine.
 - **.NET Framework 4.8**, which is already built into Windows 10 (version 1903 and later) and Windows 11.
 
-The same .exe works on **Intel and AMD (x64)** and on **ARM (Snapdragon)** laptops. It runs natively on
-both, so there is only one download.
+Both downloads run natively on their type of laptop.
 
 ## Using it
 
@@ -114,7 +117,7 @@ The battery impact is negligible.
 
 1. Right-click the tray icon and untick **Start with Windows**.
 2. Click **Exit**.
-3. Delete MicroTouchpad.exe.
+3. Delete the .exe file.
 
 Optional: the settings live in the registry at `HKEY_CURRENT_USER\Software\MicroTouchpad`. You can
 delete that key too.
