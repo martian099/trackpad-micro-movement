@@ -1,6 +1,6 @@
-# trackpad-micro-movement
+<p align="center"><img src="icon/icon.png" alt="MicroTouchpad icon" width="112"></p>
 
-<img src="icon/icon.png" alt="MicroTouchpad icon" width="96" align="right">
+# trackpad-micro-movement
 
 Make your Windows laptop's touchpad respond to tiny, slow finger movements.
 
