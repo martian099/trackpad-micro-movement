@@ -109,9 +109,8 @@ Settings are saved for your Windows user account and kept between restarts.
 
 ## Battery and performance
 
-- **Finger off the touchpad:** the app does nothing and uses no CPU.
-- **Finger on the touchpad:** about 2–3% of one CPU core. Windows already wakes the processor for every
-  touchpad report to move the pointer, and the app does a little extra work at the same moments.
+- **CPU:** negligible. The app only works while your finger is on the touchpad, and Windows already
+  has the processor awake at those moments to move the pointer. With your finger off the touchpad, it does nothing.
 - **Memory:** about 5–7 MB.
 
 The battery impact is negligible.
