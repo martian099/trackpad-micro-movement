@@ -45,6 +45,16 @@ class TrayContext : ApplicationContext {
       gain.DropDownItems.Add(it);
     }
     menu.Items.Add(gain);
+    var speed = new ToolStripMenuItem("Works below finger speed (mm per second)");
+    foreach (int v in new[] { 2, 3, 4, 5, 6, 7, 8, 10, 12, 15 }) {
+      var it = new ToolStripMenuItem(v == 4 ? "4 (default)" : v.ToString()) { Checked = s.MaxSpeed == v, Tag = v };
+      it.Click += (a, b) => {
+        s.MaxSpeed = (int)((ToolStripMenuItem)a).Tag; s.Save();
+        foreach (ToolStripMenuItem x in speed.DropDownItems) x.Checked = (int)x.Tag == s.MaxSpeed;
+      };
+      speed.DropDownItems.Add(it);
+    }
+    menu.Items.Add(speed);
     var start = new ToolStripMenuItem("Start with Windows") { Checked = Settings.RunAtStartup, CheckOnClick = true };
     start.CheckedChanged += (a, b) => Settings.RunAtStartup = start.Checked;
     menu.Items.Add(start);
@@ -67,15 +77,17 @@ class TrayContext : ApplicationContext {
 class Settings {
   const string Key = @"Software\MicroTouchpad", Run = @"Software\Microsoft\Windows\CurrentVersion\Run";
   public bool Enabled = true; public int Gain = 20;
+  public int MaxSpeed = 4;   // mm/s: at or above this Windows handles movement itself
   public static Settings Load() {
     var s = new Settings();
     using (var k = Registry.CurrentUser.OpenSubKey(Key)) if (k != null) {
       s.Enabled = (int)k.GetValue("Enabled", 1) != 0; s.Gain = (int)k.GetValue("Gain", 20);
+      s.MaxSpeed = (int)k.GetValue("MaxSpeed", 4);
     }
     return s;
   }
   public void Save() {
-    using (var k = Registry.CurrentUser.CreateSubKey(Key)) { k.SetValue("Enabled", Enabled ? 1 : 0); k.SetValue("Gain", Gain); }
+    using (var k = Registry.CurrentUser.CreateSubKey(Key)) { k.SetValue("Enabled", Enabled ? 1 : 0); k.SetValue("Gain", Gain); k.SetValue("MaxSpeed", MaxSpeed); }
   }
   public static bool RunAtStartup {
     get { using (var k = Registry.CurrentUser.OpenSubKey(Run)) return k != null && k.GetValue("MicroTouchpad") != null; }
@@ -84,9 +96,8 @@ class Settings {
 }
 
 class RawWindow : NativeWindow {
-  const double TouchDelayMs = 150;   // no nudges right after touchdown (taps)
-  const double MaxSpeed = 4.0;       // mm/s: above this Windows handles movement itself
-  const double WinQuietMs = 80;      // Windows must not have moved the cursor for this long
+  const double TouchDelayMs = 60;    // no nudges right after touchdown (taps)
+  const double WinQuietMs = 30;      // Windows must not have moved the cursor for this long
   const double UndoWindowMs = 250;   // nudges this recent are undone on click / short tap
   const double AfterButtonMs = 150;  // no nudges this long after a button release
   const double SpeedWindowMs = 100;  // finger speed is measured over this window
@@ -215,7 +226,7 @@ class RawWindow : NativeWindow {
     if (dx == 0 && dy == 0) return;
 
     if (button || now - touchStart <= TouchDelayMs || now - buttonUpAt <= AfterButtonMs
-        || now - lastWinMove <= WinQuietMs || Speed(now) >= MaxSpeed) { accX = accY = 0; return; }
+        || now - lastWinMove <= WinQuietMs || Speed(now) >= s.MaxSpeed) { accX = accY = 0; return; }
 
     accX += dx * s.Gain; accY += dy * s.Gain;
     int ix = (int)accX, iy = (int)accY;

@@ -117,6 +117,9 @@ Right-click the tray icon for the menu. The icon is blue when the app is on and 
   **20** is the default. Choose higher if tiny movements still feel too small, lower if they feel jumpy.
   **100** is deliberately exaggerated, so you can clearly feel the app working. It is not meant for
   daily use.
+- **Works below finger speed (mm per second)**: how slowly your finger must move for the app to help.
+  **4** is the default. Choose higher if the pointer still sticks when you move a little faster, lower
+  if you want the app to act only on the very slowest movements.
 - **Start with Windows**: start the app automatically when you sign in.
 - **Exit**.
 
@@ -126,7 +129,7 @@ Settings are saved for your Windows user account and kept between restarts.
 
 - **CPU:** negligible. The app only works while your finger is on the touchpad, and Windows already
   has the processor awake at those moments to move the pointer. With your finger off the touchpad, it does nothing.
-- **Memory:** about 5–7 MB.
+- **Memory:** about 5–8 MB, as shown in Task Manager.
 
 The battery impact is negligible.
 
@@ -165,10 +168,10 @@ For those curious about the details:
 - For each touchpad report (about 145 per second while a finger is down), it reads the first finger's
   position and the button state, and converts the position to millimetres using the touchpad's
   reported size.
-- It acts only when exactly one finger is down, the finger is moving slower than 4 mm/s, the touch is
-  older than 150 ms, no button press is in progress, and Windows has not moved the pointer in the last
-  80 ms. Then it moves the pointer by finger distance × strength, keeping the fractions of a pixel
-  for the next report.
+- It acts only when exactly one finger is down, the finger is moving slower than the chosen speed
+  (4 mm/s by default), the touch is older than 60 ms, no button is pressed or was released in the last
+  150 ms, and Windows has not moved the pointer in the last 30 ms. Then it moves the pointer by finger
+  distance × strength, keeping the fractions of a pixel for the next report.
 - It remembers the movements it added in the last 250 ms, and reverses them when you click or quickly tap.
 
 ## License
